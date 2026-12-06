@@ -1,7 +1,7 @@
 use crate::ci::Outcome;
 use crate::Result;
 use anyhow::{bail, format_err};
-use hyper::header;
+use http::header;
 use serde::{de::DeserializeOwned, Serialize};
 use std::env;
 use std::str;
