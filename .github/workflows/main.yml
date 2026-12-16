@@ -33,6 +33,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: ${{ (github.ref == 'refs/heads/master' && 'production') || '' }}
+    needs:
+      - test
     permissions:
       id-token: write # Required for OIDC authentication to AWS
     steps:
