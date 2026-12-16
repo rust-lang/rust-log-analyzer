@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
+  test:
     name: CI
     runs-on: ubuntu-latest
     steps:
@@ -30,20 +30,52 @@ jobs:
       - name: Run the test suite
         run: cargo test
 
-      - name: Build the Docker container
-        run: docker build -t rust-log-analyzer .
-
-      - name: Deploy to production
-        uses: rust-lang/simpleinfra/github-actions/upload-docker-image@4da88c824d96c01628fbad1e1b97cd24e08216c4 # master
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ (github.ref == 'refs/heads/master' && 'production') || '' }}
+    permissions:
+      id-token: write # Required for OIDC authentication to AWS
+    steps:
+      - name: Checkout the source code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          image: rust-log-analyzer
-          repository: rust-log-analyzer
-          region: us-west-1
-          redeploy_ecs_cluster: rust-ecs-prod
-          redeploy_ecs_service: rust-log-analyzer
-          aws_access_key_id: "${{ secrets.AWS_ACCESS_KEY_ID }}"
-          aws_secret_access_key: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@cbe3b392738ccf3f987d68400dafcf4b0624a56c # v6.2.4
         if: github.ref == 'refs/heads/master'
+        with:
+          role-to-assume: arn:aws:iam::890664054962:role/TODO
+          aws-region: us-west-1
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        if: github.ref == 'refs/heads/master'
+        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+
+      - uses: docker/setup-buildx-action@885d1462b80bc1c1c7f0b00334ad271f09369c55 # v2.10.0
+
+      - name: Build and tag the Docker image
+        uses: docker/build-push-action@0a97817b6ade9f46837855d676c4cca3a2471fc9 # v4.2.1
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry || 'localhost' }}
+          REPOSITORY: rust-log-analyzer
+          IMAGE_TAG: latest
+        with:
+          context: .
+          push: ${{ github.ref == 'refs/heads/master' }}
+          tags: ${{ env.REGISTRY }}/${{ env.REPOSITORY }}:${{ env.IMAGE_TAG }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Kick ECS to deploy new version
+        if: github.ref == 'refs/heads/master'
+        shell: bash
+        run: |
+          aws ecs update-service --service rust-log-analyzer --cluster rust-ecs-prod --force-new-deployment
+          # Poll every 15 seconds until a successful state has been reached. Fail after 40 failed checks.
+          aws ecs wait services-stable --services rust-log-analyzer --cluster rust-ecs-prod
 
   zizmor:
     name: Zizmor
@@ -61,3 +93,27 @@ jobs:
         with:
           advanced-security: false
           config: zizmor.yml
+
+  # Summary job.
+  # ALL THE PREVIOUS JOBS NEED TO BE ADDED TO THE `needs` SECTION OF THIS JOB!
+  conclusion:
+    needs:
+      - test
+      - deploy
+      - zizmor
+    # We need to ensure this job does *not* get skipped if its dependencies fail,
+    # because a skipped job is considered a success by GitHub. So we have to
+    # overwrite `if:`. We use `!cancelled()` to ensure the job does still not get run
+    # when the workflow is canceled manually.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      # Manually check the status of all dependencies. `if: failure()` does not work.
+      - name: Conclusion
+        run: |
+          # Print the dependent jobs to see them in the CI log
+          jq -C <<< "${JSON_NEEDS}"
+          # Check if all jobs that we depend on (in the needs array) were successful.
+          jq --exit-status 'all(.result == "success")' <<< "${JSON_NEEDS}"
+        env:
+          JSON_NEEDS: ${{ toJson(needs) }}
