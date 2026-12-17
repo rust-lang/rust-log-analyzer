@@ -47,7 +47,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         if: github.ref == 'refs/heads/master'
         with:
-          role-to-assume: arn:aws:iam::890664054962:role/TODO
+          role-to-assume: arn:aws:iam::890664054962:role/ci--rust-lang--rust-log-analyzer
           aws-region: us-west-1
 
       - name: Login to Amazon ECR
