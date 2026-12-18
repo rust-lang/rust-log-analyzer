@@ -87,7 +87,7 @@ pub static ASCII_ID_MAP: [u8; 256] = [
     0x37, // {
     0x38, // |
     0x39, // }
-    0x40, // ~
+    0x3A, // ~
     0xFF, // DEL
     // Extended / multi-byte UTF-8
     0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
@@ -110,4 +110,34 @@ lazy_static! {
 
         table
     };
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // IdIter in mod.rs encodes w as a u32 like this:
+    //   0u32 + w[0] as u32
+    //       + w[1] as u32 * 64
+    //       + w[2] as u32 * 64 * 64
+    //       + w[3] as u32 * 64 * 64 * 64
+    //       + w[4] as u32 * 64 * 64 * 64 * 64
+    // This encoding is only unique if all the values in w are less than 64.
+    // For instance (64, 0, 0, 0, 0) and (0, 1, 0, 0, 0) have the same encoding.
+    #[test]
+    fn test_ids_less_than_64() {
+        for (i, &b) in ASCII_ID_MAP.iter().enumerate() {
+            if b == 0xFF {
+                // mod.rs's encode() function filters out 0xFF
+                continue;
+            }
+            assert!(
+                b < 64,
+                "ASCII {} ({:?}) is mapped to 0x{:02X}, which is greater than 63",
+                i,
+                i as u8 as char,
+                b
+            );
+        }
+    }
 }
