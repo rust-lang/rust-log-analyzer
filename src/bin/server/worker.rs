@@ -309,17 +309,24 @@ impl Worker {
         };
 
         let log_url = job.log_url().unwrap_or_else(|| "unknown".into());
-        self.github.post_comment(repo, pr, &format!(r#"
+        let guess = format_guess(&extracted);
+        self.github.post_comment(
+            repo,
+            pr,
+            &format!(
+                r#"
 {opening} failed! Check out the build log: [(web)]({html_url}){plain_enhanced} [(plain)]({log_url})
 
-<details><summary><i>Click to see the possible cause of the failure (guessed by this bot)</i></summary>
-
-```plain
-{log}
-```
-
-</details>
-{trailer}"#, opening = opening, html_url = job.html_url(), plain_enhanced = plain_enhanced, log_url = log_url, log = extracted, trailer = trailer))?;
+{guess}
+{trailer}"#,
+                opening = opening,
+                html_url = job.html_url(),
+                plain_enhanced = plain_enhanced,
+                log_url = log_url,
+                guess = guess,
+                trailer = trailer
+            ),
+        )?;
 
         info!("marked build {} as recently notified", build_id);
         self.recently_notified.store(build_id);
@@ -389,6 +396,22 @@ impl Worker {
     }
 }
 
+fn format_guess(log: &str) -> String {
+    if log.trim().is_empty() {
+        return "The bot could not guess the cause of the failure.".to_owned();
+    }
+
+    format!(
+        r#"<details><summary><i>Click to see the possible cause of the failure (guessed by this bot)</i></summary>
+
+```plain
+{log}
+```
+
+</details>"#
+    )
+}
+
 /// Keeps track of the recently seen IDs for both the failed build reports and the learned jobs.
 /// Only the most recent IDs are stored, to avoid growing the memory usage endlessly.
 ///
@@ -435,6 +458,24 @@ enum ProcessOutcome {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn empty_guess_has_no_details() {
+        for log in ["", " \n\t"] {
+            assert_eq!(
+                format_guess(log),
+                "The bot could not guess the cause of the failure."
+            );
+        }
+    }
+
+    #[test]
+    fn nonempty_guess_keeps_the_details() {
+        assert_eq!(
+            format_guess("error: test failed"),
+            "<details><summary><i>Click to see the possible cause of the failure (guessed by this bot)</i></summary>\n\n```plain\nerror: test failed\n```\n\n</details>"
+        );
+    }
 
     #[test]
     fn test_recently_seen() {
