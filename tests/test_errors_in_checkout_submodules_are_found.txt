@@ -1,0 +1,106 @@
+2026-11-30T19:46:19.0094653Z ##[group]Run src/ci/scripts/checkout-submodules.sh
+2026-11-30T19:46:19.0095416Z [36;1msrc/ci/scripts/checkout-submodules.sh[0m
+2026-11-30T19:46:19.0126764Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T19:46:19.0127114Z env:
+2026-11-30T19:46:19.0127420Z   TOOLSTATE_REPO: https://github.com/rust-lang-nursery/rust-toolstate
+2026-11-30T19:46:19.0127769Z   TOOLSTATE_REPO_ACCESS_TOKEN: 
+2026-11-30T19:46:19.0128003Z   CI_JOB_NAME: test-aarch64-gnu-llvm-22-2
+2026-11-30T19:46:19.0128245Z   CI_JOB_DOC_URL: 
+2026-11-30T19:46:19.0128437Z   GITHUB_WORKFLOW_RUN_ID: 46498630814
+2026-11-30T19:46:19.0128681Z   GITHUB_REPOSITORY: rust-lang/rust
+2026-11-30T19:46:19.0129472Z   CARGO_REGISTRIES_CRATES_IO_PROTOCOL: sparse
+2026-11-30T19:46:19.0129782Z   HEAD_SHA: b5d6807539320aa5311d70d5e6c2b0b942a8e811
+2026-11-30T19:46:19.0132649Z   DOCKER_TOKEN: ***
+2026-11-30T19:46:19.0132860Z   SCCACHE_BUCKET: rust-lang-ci-sccache2
+2026-11-30T19:46:19.0133107Z   SCCACHE_REGION: us-west-1
+2026-11-30T19:46:19.0133413Z   CACHE_DOMAIN: ci-caches.rust-lang.org
+2026-11-30T19:46:19.0133697Z   DOCKER_SCRIPT: stage_2_test_set2.sh
+2026-11-30T19:46:19.0133939Z   IMAGE: test-aarch64-gnu-llvm-22
+2026-11-30T19:46:19.0134191Z   LLVM_VERSION: 22
+2026-11-30T19:46:19.0134367Z   PR_CI_JOB: 1
+2026-11-30T19:46:19.0134542Z ##[endgroup]
+2026-11-30T19:46:19.0298797Z Attempting with retry: sh -c git submodule deinit -f  src/doc/nomicon src/tools/cargo src/doc/reference src/doc/book src/doc/rust-by-example src/doc/edition-guide src/llvm-project src/doc/embedded-book library/backtrace src/tools/rustc-perf src/tools/enzyme src/gcc src/tpde &&     git submodule sync &&     git submodule update -j 16 --init --recursive --depth 1  src/doc/nomicon src/tools/cargo src/doc/reference src/doc/book src/doc/rust-by-example src/doc/edition-guide src/llvm-project src/doc/embedded-book library/backtrace src/tools/rustc-perf src/tools/enzyme src/gcc src/tpde
+2026-11-30T19:46:19.0595100Z error: could not lock config file .git/modules/library/backtrace/config: No such file or directory
+2026-11-30T19:46:19.0595760Z warning: Could not unset core.worktree setting in submodule 'library/backtrace'
+2026-11-30T19:46:19.0596609Z Cleared directory 'library/backtrace'
+2026-11-30T19:46:19.0654033Z error: could not lock config file .git/modules/src/doc/book/config: No such file or directory
+2026-11-30T19:46:19.0654576Z warning: Could not unset core.worktree setting in submodule 'src/doc/book'
+2026-11-30T19:46:19.0654951Z Cleared directory 'src/doc/book'
+2026-11-30T19:46:19.0674364Z error: could not lock config file .git/modules/src/doc/edition-guide/config: No such file or directory
+2026-11-30T19:46:19.0674962Z warning: Could not unset core.worktree setting in submodule 'src/doc/edition-guide'
+2026-11-30T19:46:19.0675366Z Cleared directory 'src/doc/edition-guide'
+2026-11-30T19:46:19.0694555Z error: could not lock config file .git/modules/src/doc/embedded-book/config: No such file or directory
+2026-11-30T19:46:19.0695226Z warning: Could not unset core.worktree setting in submodule 'src/doc/embedded-book'
+2026-11-30T19:46:19.0697520Z Cleared directory 'src/doc/embedded-book'
+2026-11-30T19:46:19.0714559Z error: could not lock config file .git/modules/src/doc/nomicon/config: No such file or directory
+2026-11-30T19:46:19.0715100Z warning: Could not unset core.worktree setting in submodule 'src/doc/nomicon'
+2026-11-30T19:46:19.0715481Z Cleared directory 'src/doc/nomicon'
+2026-11-30T19:46:19.0734295Z error: could not lock config file .git/modules/src/doc/reference/config: No such file or directory
+2026-11-30T19:46:19.0734846Z warning: Could not unset core.worktree setting in submodule 'src/doc/reference'
+2026-11-30T19:46:19.0735227Z Cleared directory 'src/doc/reference'
+2026-11-30T19:46:19.0753617Z error: could not lock config file .git/modules/src/doc/rust-by-example/config: No such file or directory
+2026-11-30T19:46:19.0754087Z Cleared directory 'src/doc/rust-by-example'
+2026-11-30T19:46:19.0755079Z warning: Could not unset core.worktree setting in submodule 'src/doc/rust-by-example'
+2026-11-30T19:46:19.0773622Z error: could not lock config file .git/modules/src/gcc/config: No such file or directory
+2026-11-30T19:46:19.0774432Z warning: Could not unset core.worktree setting in submodule 'src/gcc'
+2026-11-30T19:46:19.0774768Z Cleared directory 'src/gcc'
+2026-11-30T19:46:19.0793019Z error: could not lock config file .git/modules/src/llvm-project/config: No such file or directory
+2026-11-30T19:46:19.0793605Z warning: Could not unset core.worktree setting in submodule 'src/llvm-project'
+2026-11-30T19:46:19.0795620Z Cleared directory 'src/llvm-project'
+2026-11-30T19:46:19.0811812Z error: could not lock config file .git/modules/src/tools/cargo/config: No such file or directory
+2026-11-30T19:46:19.0812243Z Cleared directory 'src/tools/cargo'
+2026-11-30T19:46:19.0812601Z warning: Could not unset core.worktree setting in submodule 'src/tools/cargo'
+2026-11-30T19:46:19.0830347Z error: could not lock config file .git/modules/src/tools/enzyme/config: No such file or directory
+2026-11-30T19:46:19.0830811Z Cleared directory 'src/tools/enzyme'
+2026-11-30T19:46:19.0831184Z warning: Could not unset core.worktree setting in submodule 'src/tools/enzyme'
+2026-11-30T19:46:19.0847833Z error: could not lock config file .git/modules/src/tools/rustc-perf/config: No such file or directory
+2026-11-30T19:46:19.0848403Z warning: Could not unset core.worktree setting in submodule 'src/tools/rustc-perf'
+2026-11-30T19:46:19.0848792Z Cleared directory 'src/tools/rustc-perf'
+2026-11-30T19:46:19.0866002Z error: could not lock config file .git/modules/src/tpde/config: No such file or directory
+2026-11-30T19:46:19.0866505Z warning: Could not unset core.worktree setting in submodule 'src/tpde'
+2026-11-30T19:46:19.0866844Z Cleared directory 'src/tpde'
+2026-11-30T19:46:19.1474490Z Submodule 'library/backtrace' (https://github.com/rust-lang/backtrace-rs.git) registered for path 'library/backtrace'
+2026-11-30T19:46:19.1484700Z Submodule 'src/doc/book' (https://github.com/rust-lang/book.git) registered for path 'src/doc/book'
+2026-11-30T19:46:19.1496499Z Submodule 'src/doc/edition-guide' (https://github.com/rust-lang/edition-guide.git) registered for path 'src/doc/edition-guide'
+2026-11-30T19:46:19.1508247Z Submodule 'src/doc/embedded-book' (https://github.com/rust-embedded/book.git) registered for path 'src/doc/embedded-book'
+2026-11-30T19:46:19.1519893Z Submodule 'src/doc/nomicon' (https://github.com/rust-lang/nomicon.git) registered for path 'src/doc/nomicon'
+2026-11-30T19:46:19.1530297Z Submodule 'src/doc/reference' (https://github.com/rust-lang/reference.git) registered for path 'src/doc/reference'
+2026-11-30T19:46:19.1540356Z Submodule 'src/doc/rust-by-example' (https://github.com/rust-lang/rust-by-example.git) registered for path 'src/doc/rust-by-example'
+2026-11-30T19:46:19.1552642Z Submodule 'src/gcc' (https://github.com/rust-lang/gcc.git) registered for path 'src/gcc'
+2026-11-30T19:46:19.1563850Z Submodule 'src/llvm-project' (https://github.com/rust-lang/llvm-project.git) registered for path 'src/llvm-project'
+2026-11-30T19:46:19.1575454Z Submodule 'src/tools/cargo' (https://github.com/rust-lang/cargo.git) registered for path 'src/tools/cargo'
+2026-11-30T19:46:19.1585903Z Submodule 'src/tools/enzyme' (https://github.com/rust-lang/enzyme.git) registered for path 'src/tools/enzyme'
+2026-11-30T19:46:19.1597278Z Submodule 'src/tools/rustc-perf' (https://github.com/rust-lang/rustc-perf.git) registered for path 'src/tools/rustc-perf'
+2026-11-30T19:46:19.1607960Z Submodule 'src/tpde' (https://github.com/rust-lang/tpde.git) registered for path 'src/tpde'
+2026-11-30T19:46:19.1657994Z Cloning into '/home/runner/work/rust/rust/library/backtrace'...
+2026-11-30T19:46:19.5223052Z Cloning into '/home/runner/work/rust/rust/src/doc/book'...
+2026-11-30T19:46:19.7661979Z Cloning into '/home/runner/work/rust/rust/src/doc/edition-guide'...
+2026-11-30T19:46:19.7662487Z Cloning into '/home/runner/work/rust/rust/src/llvm-project'...
+2026-11-30T19:46:19.7662867Z Cloning into '/home/runner/work/rust/rust/src/doc/nomicon'...
+2026-11-30T19:46:19.7664646Z Cloning into '/home/runner/work/rust/rust/src/doc/reference'...
+2026-11-30T19:46:19.7665273Z Cloning into '/home/runner/work/rust/rust/src/doc/embedded-book'...
+2026-11-30T19:46:19.7665644Z Cloning into '/home/runner/work/rust/rust/src/tpde'...
+2026-11-30T19:46:19.7666013Z Cloning into '/home/runner/work/rust/rust/src/doc/rust-by-example'...
+2026-11-30T19:46:19.8681467Z Cloning into '/home/runner/work/rust/rust/src/gcc'...
+2026-11-30T19:46:49.1385638Z Cloning into '/home/runner/work/rust/rust/src/tools/cargo'...
+2026-11-30T19:46:49.1386092Z Cloning into '/home/runner/work/rust/rust/src/tools/enzyme'...
+2026-11-30T19:46:49.1386483Z Cloning into '/home/runner/work/rust/rust/src/tools/rustc-perf'...
+2026-11-30T19:46:49.5283695Z From https://github.com/rust-lang/backtrace-rs
+2026-11-30T19:46:49.5284119Z  * branch            d902726a1dcdc1e1c66f73d1162181b5423c645b -> FETCH_HEAD
+2026-11-30T19:46:49.5464278Z Submodule path 'library/backtrace': checked out 'd902726a1dcdc1e1c66f73d1162181b5423c645b'
+2026-11-30T19:46:49.9047037Z From https://github.com/rust-lang/book
+2026-11-30T19:46:49.9047515Z  * branch            2771df165f092a4fbb9f46b5b2e7450f19010adb -> FETCH_HEAD
+2026-11-30T19:46:50.0078775Z Submodule path 'src/doc/book': checked out '2771df165f092a4fbb9f46b5b2e7450f19010adb'
+2026-11-30T19:46:50.0268648Z Submodule path 'src/doc/edition-guide': checked out 'ab8544aeed7b792984366aa122ac19bd47ad9a2f'
+2026-11-30T19:46:50.0417989Z Submodule path 'src/doc/embedded-book': checked out '637b4a0244e16ec391a60184ae0c86b550ffc24b'
+2026-11-30T19:46:50.0546024Z Submodule path 'src/doc/nomicon': checked out 'b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6'
+2026-11-30T19:46:50.4205405Z From https://github.com/rust-lang/reference
+2026-11-30T19:46:50.4205817Z  * branch            bcd62f35e8bf480ec5b0fa569b6d12ea5924030c -> FETCH_HEAD
+2026-11-30T19:46:50.4359501Z Submodule path 'src/doc/reference': checked out 'bcd62f35e8bf480ec5b0fa569b6d12ea5924030c'
+2026-11-30T19:46:50.4607819Z Submodule path 'src/doc/rust-by-example': checked out 'dcc14f912bf8790792a2df082eddc82ab2539229'
+2026-11-30T19:46:58.1073064Z From https://github.com/rust-lang/gcc
+2026-11-30T19:46:58.1073487Z  * branch                e1c6e07b095d091177376a163da44039475e05e3 -> FETCH_HEAD
+2026-11-30T19:47:03.8355113Z Submodule path 'src/gcc': checked out 'e1c6e07b095d091177376a163da44039475e05e3'
+2026-11-30T19:47:04.1692690Z fatal: remote error: upload-pack: not our ref 9610b5803957addf8a9bfe6c456bdcf722c96aef
+2026-11-30T19:47:04.1694189Z fatal: Fetched in submodule path 'src/llvm-project', but it did not contain 9610b5803957addf8a9bfe6c456bdcf722c96aef. Direct fetching of that commit failed.
+2026-11-30T19:47:05.1738057Z Command failed. Attempt 2/5:

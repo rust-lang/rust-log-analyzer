@@ -1,0 +1,57 @@
+2026-11-23T13:23:23.9204180Z ##[group]Run src/ci/scripts/install-awscli.sh
+2026-11-23T13:23:23.9204500Z [36;1msrc/ci/scripts/install-awscli.sh[0m
+2026-11-23T13:23:23.9261080Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-23T13:23:23.9261350Z env:
+2026-11-23T13:23:23.9261640Z   TOOLSTATE_REPO: https://github.com/rust-lang-nursery/rust-toolstate
+2026-11-23T13:23:23.9262380Z   TOOLSTATE_REPO_ACCESS_TOKEN: ***
+2026-11-23T13:23:23.9262600Z   CI_JOB_NAME: test-aarch64-apple-1
+2026-11-23T13:23:23.9262790Z   CI_JOB_DOC_URL: 
+2026-11-23T13:23:23.9262960Z   GITHUB_WORKFLOW_RUN_ID: 45182889862
+2026-11-23T13:23:23.9263180Z   GITHUB_REPOSITORY: rust-lang/rust
+2026-11-23T13:23:23.9263400Z   CARGO_REGISTRIES_CRATES_IO_PROTOCOL: sparse
+2026-11-23T13:23:23.9263670Z   HEAD_SHA: 7bdbdff5ef2a3ee0ba89926f401ad16c3325b30a
+2026-11-23T13:23:23.9265980Z   DOCKER_TOKEN: ***
+2026-11-23T13:23:23.9266180Z   SCCACHE_BUCKET: rust-lang-ci-sccache2
+2026-11-23T13:23:23.9266440Z   SCCACHE_REGION: us-west-1
+2026-11-23T13:23:23.9266750Z   CACHE_DOMAIN: ci-caches.rust-lang.org
+2026-11-23T13:23:23.9267340Z   AWS_REGION: us-west-1
+2026-11-23T13:23:23.9267770Z   DEPLOY_BUCKET: rust-lang-ci2
+2026-11-23T13:23:23.9268220Z   DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+2026-11-23T13:23:23.9268550Z   MACOSX_DEPLOYMENT_TARGET: 11
+2026-11-23T13:23:23.9268790Z   MACOSX_STD_DEPLOYMENT_TARGET: 11
+2026-11-23T13:23:23.9269180Z   RUST_CONFIGURE_ARGS: --enable-sanitizers --enable-profiler --set build.allocator=jemalloc
+2026-11-23T13:23:23.9269750Z   SCRIPT: ./x.py --stage 2 test --host=aarch64-apple-darwin --target=aarch64-apple-darwin --skip compiler --skip src
+2026-11-23T13:23:23.9270250Z   TOOLSTATE_PUBLISH: 1
+2026-11-23T13:23:23.9270410Z ##[endgroup]
+2026-11-23T13:23:24.0363760Z Attempting with retry: curl -f https://awscli.amazonaws.com/AWSCLIV2-2.13.25.pkg -o AWSCLIV2.pkg
+2026-11-23T13:23:24.0706700Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-11-23T13:23:24.0707410Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-11-23T13:23:24.0708370Z 
+2026-11-23T13:23:24.7629040Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-11-23T13:23:25.6339120Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-11-23T13:23:26.8205640Z   0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+2026-11-23T13:23:27.7670410Z   0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+2026-11-23T13:23:28.6520250Z   0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
+2026-11-23T13:23:29.0988870Z   0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0curl: (6) Could not resolve host: awscli.amazonaws.com
+2026-11-23T13:23:30.1511110Z Command failed. Attempt 2/5:
+2026-11-23T13:23:30.1873190Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-11-23T13:23:30.1873750Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-11-23T13:23:30.1874080Z 
+2026-11-23T13:23:30.1892450Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: awscli.amazonaws.com
+2026-11-23T13:23:32.2641430Z Command failed. Attempt 3/5:
+2026-11-23T13:23:32.2903690Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-11-23T13:23:32.2904870Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-11-23T13:23:32.2905340Z 
+2026-11-23T13:23:32.2924470Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: awscli.amazonaws.com
+2026-11-23T13:23:35.3796340Z Command failed. Attempt 4/5:
+2026-11-23T13:23:35.4035650Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-11-23T13:23:35.4037160Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-11-23T13:23:35.4037830Z 
+2026-11-23T13:23:35.4062250Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: awscli.amazonaws.com
+2026-11-23T13:23:39.4988890Z Command failed. Attempt 5/5:
+2026-11-23T13:23:39.5856190Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-11-23T13:23:39.5983960Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-11-23T13:23:39.5985000Z The command has failed after 5 attempts.
+2026-11-23T13:23:39.6086810Z 
+2026-11-23T13:23:39.6460100Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: awscli.amazonaws.com
+2026-11-23T13:23:39.6526130Z ##[error]Process completed with exit code 1.

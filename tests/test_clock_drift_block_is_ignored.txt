@@ -1,0 +1,5 @@
+2026-12-08T23:21:18.9623651Z ##[group]Clock drift check
+2026-12-08T23:21:18.9630840Z   local time: Tue Dec  8 23:21:18 UTC 2026
+2026-12-08T23:21:19.0703001Z   network time: Tue, 08 Dec 2026 23:21:19 GMT
+2026-12-08T23:21:19.0725086Z ##[endgroup]
+2026-12-08T23:21:19.0725401Z sccache: Starting the server...

@@ -1,49 +1,40 @@
 use crate::index::{Index, IndexData};
-use aho_corasick::AhoCorasick;
-use std::iter;
 use std::mem;
 
-/// Plaintext patterns which, if found in a line, cause all remaining lines to be ignored until the
-/// corresponding pattern (second tuple element) is found in a line.
-static IGNORE_BLOCK: &[(&str, &str)] = &[
-    // Skip environment varialbes
-    (
-        "##[group]Run src/ci/scripts/dump-environment.sh",
-        "##[group]",
-    ),
+/// We ignore certain blocks of text that are likely to generate false positives.
+/// If `line` starts a block that should be ignored, returns the text that marks
+/// the end of the block. Otherwise, returns `None`.
+fn ignore_block_end(line: &[u8]) -> Option<&'static [u8]> {
+    // Skip environment variables
+    if line == b"##[group]Run src/ci/scripts/dump-environment.sh" {
+        return Some(b"##[group]");
+    }
     // Skip initialization as it involves submodules, which can change often
-    (
-        "##[group]Run src/ci/scripts/checkout-submodules.sh",
-        "##[group]",
-    ),
+    if line == b"##[group]Run src/ci/scripts/checkout-submodules.sh" {
+        return Some(b"##[group]");
+    }
     // Skip AWS cli installation, it involves network (so changes)
-    ("##[group]Run src/ci/scripts/install-awscli.sh", "##[group]"),
-    // Cargo downloads crates in unpredictable order
-    ("Downloading crates ...", "Compiling"),
+    if line == b"##[group]Run src/ci/scripts/install-awscli.sh" {
+        return Some(b"##[group]");
+    }
     // Skip all groups invoking git commands
-    ("[command]/usr/bin/git", "##[endgroup]"),
+    if line.starts_with(b"[command]/usr/bin/git") {
+        return Some(b"##[endgroup]");
+    }
     // Skip clock drift checks
-    ("#[group]Clock drift check", "##[endgroup]"),
+    if line == b"##[group]Clock drift check" {
+        return Some(b"##[endgroup]");
+    }
     // Skip environment variable dumps, as these can contain e.g. a SHA which is different in every
     // build.
-    ("env:", "##[endgroup]"),
+    if line == b"env:" {
+        return Some(b"##[endgroup]");
+    }
     // See src/ci/scripts/dump-environment.sh in rust-lang/rust
-    (
-        "environment variables:",
-        "biggest files in the working dir:",
-    ),
-];
-
-lazy_static! {
-    static ref IGNORE_BLOCK_START: AhoCorasick =
-        AhoCorasick::new(IGNORE_BLOCK.iter().map(|x| &x.0).cloned()).unwrap();
-}
-
-lazy_static! {
-    static ref IGNORE_BLOCK_END: Vec<AhoCorasick> = IGNORE_BLOCK
-        .iter()
-        .map(|&s| AhoCorasick::new(iter::once(s.1)).unwrap())
-        .collect();
+    if line == b"environment variables:" {
+        return Some(b"biggest files in the working dir:");
+    }
+    None
 }
 
 pub struct Config {
@@ -76,11 +67,11 @@ pub fn score<I: IndexData>(config: &Config, index: &Index, line: &I) -> u32 {
         .sum()
 }
 
-enum State<'a> {
+enum State {
     SearchingSectionStart,
     SearchingOutlier,
     Printing,
-    Ignoring(&'a AhoCorasick),
+    Ignoring(&'static [u8]),
 }
 
 #[derive(Copy, Clone)]
@@ -115,7 +106,7 @@ pub fn extract<'i, I: IndexData + 'i>(
     let mut trailing_context = 0;
 
     while i < lines.len() {
-        if let Some(m) = IGNORE_BLOCK_START.find(lines[i].line.sanitized()) {
+        if let Some(block_end_line) = ignore_block_end(lines[i].line.sanitized()) {
             trailing_context = 0;
 
             if let State::Printing = state {
@@ -124,14 +115,19 @@ pub fn extract<'i, I: IndexData + 'i>(
                 }
             }
 
-            state = State::Ignoring(&IGNORE_BLOCK_END[m.pattern()]);
+            state = State::Ignoring(block_end_line);
             i += 1;
             continue;
         }
 
         match state {
-            State::Ignoring(a) => {
-                if a.find(lines[i].line.sanitized()).is_some() {
+            State::Ignoring(block_end_line) => {
+                if lines[i]
+                    .line
+                    .sanitized()
+                    .windows(block_end_line.len())
+                    .any(|w| w == block_end_line)
+                {
                     state = State::SearchingSectionStart;
                 }
 
