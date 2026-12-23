@@ -1,0 +1,52 @@
+2026-11-26T14:22:22.7256050Z  Downloading crates ...
+2026-11-26T14:22:22.7696690Z   Downloaded bincode v1.3.3
+2026-11-26T14:22:22.7742570Z   Downloaded block-buffer v0.12.0
+2026-11-26T14:22:22.7828520Z   Downloaded chrono v0.4.44
+2026-11-26T14:22:22.7899770Z   Downloaded dateparser v0.2.1
+2026-11-26T14:22:22.7949750Z   Downloaded bitflags v2.11.1
+2026-11-26T14:22:22.8005460Z   Downloaded html5ever v0.39.0
+2026-11-26T14:22:22.8057630Z   Downloaded elasticlunr-rs v3.0.2
+2026-11-26T14:22:22.8191040Z   Downloaded doc-comment v0.3.4
+2026-11-26T14:22:22.8208300Z   Downloaded mdbook-summary v0.5.4
+2026-11-26T14:22:22.8222270Z   Downloaded iana-time-zone-haiku v0.1.2
+2026-11-26T14:22:22.8235980Z   Downloaded phf_shared v0.13.1
+2026-11-26T14:22:22.8249710Z   Downloaded hybrid-array v0.4.12
+2026-11-26T14:22:22.8283230Z   Downloaded mdbook-core v0.5.4
+2026-11-26T14:22:22.8305370Z   Downloaded new_debug_unreachable v1.0.6
+2026-11-26T14:22:22.8320070Z   Downloaded num-modular v0.6.1
+2026-11-26T14:22:22.8344990Z   Downloaded phf_codegen v0.13.1
+2026-11-26T14:22:22.8356930Z   Downloaded ego-tree v0.11.0
+2026-11-26T14:22:22.8390750Z   Downloaded iana-time-zone v0.1.65
+2026-11-26T14:22:22.8442530Z   Downloaded linereader v0.4.0
+2026-11-26T14:22:22.8467680Z   Downloaded phf_generator v0.13.1
+2026-11-26T14:22:22.8484520Z   Downloaded mdbook-driver v0.5.4
+2026-11-26T14:22:22.8515150Z   Downloaded mdbook-markdown v0.5.4
+2026-11-26T14:22:22.8526850Z   Downloaded phf v0.13.1
+2026-11-26T14:22:22.8545480Z   Downloaded polib v0.2.0
+2026-11-26T14:22:22.8595160Z   Downloaded string_cache_codegen v0.6.1
+2026-11-26T14:22:22.8606320Z   Downloaded fancy-regex v0.16.2
+2026-11-26T14:22:22.8669060Z   Downloaded markup5ever v0.39.0
+2026-11-26T14:22:22.8687320Z   Downloaded serde_spanned v0.6.9
+2026-11-26T14:22:22.8710690Z   Downloaded string_cache v0.9.0
+2026-11-26T14:22:22.8735200Z   Downloaded html_parser v0.7.0
+2026-11-26T14:22:22.8848270Z   Downloaded log v0.4.30
+2026-11-26T14:22:22.8907220Z   Downloaded mdbook-i18n-helpers v0.4.0
+2026-11-26T14:22:22.8940490Z   Downloaded mdbook-preprocessor v0.5.4
+2026-11-26T14:22:22.8973200Z   Downloaded mdbook-renderer v0.5.4
+2026-11-26T14:22:22.8974110Z   Downloaded precomputed-hash v0.1.1
+2026-11-26T14:22:22.8974510Z   Downloaded pulldown-cmark v0.12.2
+2026-11-26T14:22:22.9054280Z   Downloaded pulldown-cmark-to-cmark v19.0.1
+2026-11-26T14:22:22.9073180Z   Downloaded railroad v0.3.9
+2026-11-26T14:22:22.9180780Z   Downloaded siphasher v1.0.3
+2026-11-26T14:22:22.9202960Z   Downloaded toml v0.8.23
+2026-11-26T14:22:22.9254490Z   Downloaded toml_edit v0.22.27
+2026-11-26T14:22:22.9347970Z   Downloaded textwrap v0.16.2
+2026-11-26T14:22:22.9401450Z   Downloaded topological-sort v0.2.2
+2026-11-26T14:22:22.9418430Z   Downloaded font-awesome-as-a-crate v0.3.1
+2026-11-26T14:22:23.3192580Z error: failed to sync
+2026-11-26T14:22:23.3398250Z 
+2026-11-26T14:22:23.3501760Z Caused by:
+2026-11-26T14:22:23.3604290Z   failed to download packages for /Users/runner/work/rust/rust/src/tools/rustbook
+2026-11-26T14:22:23.3711540Z 
+2026-11-26T14:22:23.3813570Z Caused by:
+2026-11-26T14:22:23.3915300Z   failed to unpack package `font-awesome-as-a-crate v0.3.1`

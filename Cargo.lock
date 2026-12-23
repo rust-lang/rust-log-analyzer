@@ -2051,7 +2051,6 @@ dependencies = [
 name = "rust-log-analyzer"
 version = "0.1.0"
 dependencies = [
- "aho-corasick",
  "anyhow",
  "atomicwrites",
  "atty",

@@ -1,0 +1,4 @@
+2026-12-08T23:16:40.6565564Z [command]/usr/bin/git version
+2026-12-08T23:16:40.6566427Z git version 2.56.1
+2026-12-08T23:16:40.6576766Z ##[endgroup]
+2026-12-08T23:16:40.6582368Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/69c6aeaa-a65d-4973-b8f8-428e4d3853b5/.gitconfig'
